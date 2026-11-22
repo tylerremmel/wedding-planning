@@ -5,19 +5,19 @@
 
 - date: "May 4, 2018"
   iso: "2018-05-04"
-  text: "Jenna moves from her home-state of Connecticut to Washington, D.C., as part of a relocation from a congressional district office to Capitol Hill."
+  text: "Jenna moved from her home-state of Connecticut to Washington, D.C., as part of a relocation from a congressional district office to Capitol Hill."
 - date: "July 6, 2019"
   iso: "2019-07-06"
-  text: "Tyler, a Wisconsin native, moves to D.C. to take a job at _The Washington Post_ after six years in Nashville, Tennessee."
+  text: "Tyler, a Wisconsin native, moved to D.C. to take a job at _The Washington Post_ after six years in Nashville, Tennessee."
 - date: "May 7, 2021"
   iso: "2021-05-07"
-  text: "Jenna sends her first message to Tyler on Bumble."
+  text: "Jenna sent her first message to Tyler on Bumble."
 - date: "May 17, 2021"
   iso: "2021-05-17"
-  text: "Jenna and Tyler’s first date."
+  text: "Jenna and Tyler went on their first date."
 - date: "June 6, 2021"
   iso: "2021-06-06"
-  text: "Jenna and Tyler become “officially official,” AKA: declare each other to become exclusively boyfriend/girlfriend."
+  text: "Jenna and Tyler became “officially official,” AKA: declared each other to become exclusively boyfriend/girlfriend."
   caption: "The next morning, the couple went to Jimmy T's Place for breakfast."
   images:
     - src: official-dating-jenna.jpg
@@ -29,9 +29,9 @@
       width: 1199
       height: 1600
 - date: "Sometime at the end of June 2021"
-  text: 'Jenna and Tyler <button type="button" class="link-button" data-drawer-open="why-officially-drawer" aria-haspopup="dialog">officially</button> say “I love you.”'
+  text: 'Jenna and Tyler <button type="button" class="link-button" data-drawer-open="why-officially-drawer" aria-haspopup="dialog">officially</button> said “I love you.”'
 - date: "July 4-6, 2021"
-  text: "Tyler invites Jenna to join him on a trip to Pittsburgh and New York City to watch the Brewers play the Pirates and the Mets. This will be the first two games out of _many_ the couple watches together, both on TV and in person."
+  text: "Tyler invited Jenna to join him on a trip to Pittsburgh and New York City to watch the Brewers play the Pirates and the Mets. This was the first two games out of _many_ the couple have watched together, both on TV and in person."
   caption: "They watched the fireworks in Pittsburgh and obviously enjoyed ice cream at Citi Field."
   images:
     - src: pit-selfie.jpg
@@ -44,10 +44,10 @@
       height: 1600
 - date: "July 25, 2021"
   iso: "2021-07-25"
-  text: "Tyler comes to Connecticut for the first time and meets the parents, Mary and Bob Grande. Jenna cannot remember when her brothers and sisters-in-law met Tyler."
+  text: "Tyler came to Connecticut for the first time and met the parents, Mary and Bob Grande. Jenna cannot remember when her brothers and sisters-in-law met Tyler."
 - date: "August 2021"
   iso: "2021-08"
-  text: "Tyler and Jenna go to Glacier National Park for their first big hiking/camping trip together. It’s also the month they decide to move in together when their respective leases are up in 2022."
+  text: "Tyler and Jenna went to Glacier National Park for their first big hiking/camping trip together. It was also the month they decided to move in together when their respective leases were up in 2022."
   caption: "One of their hikes was the Grinnell Glacier Trail, which took them past Swiftcurrent Lake."
   images:
     - src: milestone-glacier.jpg
@@ -55,10 +55,10 @@
       width: 1600
       height: 1199
 - date: "Thanksgiving 2021"
-  text: "Jenna meets Tyler’s dad, Roger, and siblings, Davis and Paige, for the first time."
+  text: "Jenna met Tyler’s dad, Roger, and siblings, Davis and Paige, for the first time."
 - date: "May 31, 2022"
   iso: "2022-05-31"
-  text: "Tyler and Jenna close on their apartment."
+  text: "Tyler and Jenna closed on their apartment."
   caption: "They dressed up for the occasion and went to Le Diplomate to celebrate afterward."
   images:
     - src: after-closing.jpg
@@ -67,15 +67,15 @@
       height: 1600
 - date: "June 26, 2022"
   iso: "2022-06-26"
-  text: "Tyler and Jenna move into their apartment, affectionately named “33 Rock”."
+  text: "Tyler and Jenna moved into their apartment, affectionately named “33 Rock”."
 - date: "July 2023"
   iso: "2023-07"
-  text: "Jenna and Tyler go on a road trip, where they end up spending a week in the Boundary Waters in Minnesota. On that trip, they discussed their life together so far and what else they imagined their future together would look like. While the couple always knew they’d get married, both Jenna and Tyler think of this trip as the one they really got “engaged” on."
+  text: "Jenna and Tyler went on a road trip, where they spent a week in the Boundary Waters in Minnesota. On that trip, they discussed their life together so far and what else they imagined their future together would look like. While the couple always knew they’d get married, both Jenna and Tyler think of this trip as the one they really got “engaged” on."
 - date: "Thanksgiving 2023"
-  text: "Paige and Roger come to Connecticut to meet Jenna’s family. Jenna, Tyler, Paige, and Bob run the Manchester Road Race, and the families attend the Branford Holiday Tree Lighting and Parade together."
+  text: "Paige and Roger came to Connecticut to meet Jenna’s family. Jenna, Tyler, Paige, and Bob ran the Manchester Road Race, and the families attended the Branford Holiday Tree Lighting and Parade together."
 - date: "November 28, 2023"
   iso: "2023-11-28"
-  text: "Tyler and Jenna bring home their 3-month-old Pitbull mix puppy Pigs In A Blanket."
+  text: "Tyler and Jenna brought home their 3-month-old Pitbull mix puppy, Pigs In A Blanket."
   caption: "Pigs, to Tyler: “Are you my new dad?”"
   images:
     - src: pig-pickup.jpg
@@ -84,7 +84,7 @@
       height: 1295
 - date: "July 2024"
   iso: "2024-07"
-  text: "Mary and Bob fly out to Wisconsin to see the Remmel family, meet Davis, go to a Brewers game, and have custard for the first time."
+  text: "Mary and Bob flew out to Wisconsin to see the Remmel family, met Davis, went to a Brewers game, and had custard for the first time."
   caption: "Three families met, if you include the famous Racing Sausages."
   images:
     - src: remmel-grande-brewers.jpg
@@ -93,16 +93,16 @@
       height: 1200
 - date: "August 26, 2024"
   iso: "2024-08-26"
-  text: "Pigs In A Blanket turns one!"
+  text: "Pigs In A Blanket turned one!"
 - date: "March 30, 2025"
   iso: "2025-03-30"
-  text: "Tyler proposes to Jenna."
+  text: "Tyler proposed to Jenna."
 - date: "June 6, 2025"
   iso: "2025-06-06"
-  text: "Jenna proposes to Tyler."
+  text: "Jenna proposed to Tyler."
 - date: "August 2026"
   iso: "2026-08"
-  text: "Tyler and Jenna visit The Waterford Inne, knowing immediately that it is where they want to get married."
+  text: "Tyler and Jenna visited The Waterford Inne, knowing immediately that it was where they want to get married."
   caption: "The Waterford Inne was the only place they visited where they took a selfie."
   images:
     - src: jt-at-waterford.jpg
@@ -111,7 +111,7 @@
       height: 1200
 - date: "October 28, 2026"
   iso: "2026-10-28"
-  text: "The Brewers win the World Series."
+  text: "The Brewers won the World Series."
 - date: "July 31, 2027"
   iso: "2027-07-31"
-  text: "Tyler and Jenna get married!"
+  text: "Tyler and Jenna will get married!"
