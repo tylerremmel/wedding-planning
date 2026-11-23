@@ -19,16 +19,17 @@ lines overlap.
 | Pin                           | Icons        | Placement                                                                  |
 | ----------------------------- | ------------ | -------------------------------------------------------------------------- |
 | The Waterford Inne            | star         | Beside the end of the route; label on the left (desktop) or above (phones) |
-| Portland                      | train, plane | Beside the line at Portland; label on the right (desktop) or left (phones) |
-| Boston                        | plane        | Beside the start of the route; label on the right                          |
+| Portland                      | train, plane | Left of the line: train, plane, then the label next to the line            |
+| Boston                        | plane        | Right of the start of the route: label, then the plane next to the line    |
 | Driving from all points south | bronco       | Pinned 20px in from the map's bottom-left corner, label above (4 lines)    |
 
 - **Main route:** Boston Logan, I-95 North past Portland to Gray, ME-26 North to Norway, on to the Inne.
 - **Southern route:** starts in New Haven so it always runs off the bottom-left edge, then I-84 through Hartford,
   I-290 through Worcester, I-495, and stops where it joins I-95 (Salisbury, MA).
 - Pins sit just off the line (`--map-route-clearance`, 12px), never on it.
-- On phones Portland's label moves to the left of the line, so every label is on the inland side and the map can
-  zoom in further. Icons keep their order (train, then plane) whichever side the label is on.
+- Portland sits on the inland side, left of the line, with its label last (`label_order: last`), next to the line.
+  Boston is on the right with its label first, so its plane is next to the line. Icons keep their order (train,
+  then plane).
 
 ## Once you're there
 
@@ -38,14 +39,16 @@ lines overlap.
 | Oxbow Beer Garden  | pin  | left  |
 | Hampton Inn        | pin  | below |
 
-Icons are centered on their points. Hampton Inn and Oxbow are nudged 12px apart so their icons don't overlap on
+Icons are centered on their points (the places only use the square pin and star; a wide icon there would need its own centering). Hampton Inn and Oxbow are nudged 12px apart so their icons don't overlap on
 phones.
 
 ## Look
 
 - **Icons:** `assets/icons/updated/jt-<icon>-outlined.svg`, inlined by the script so CSS can color the two shapes:
-  glyph in `--map-ink`, outline in `--map-paper`. Light: sapphire on white. Dark: white on sapphire. Icons fit a
-  24px square.
+  glyph in `--map-ink`, outline in `--map-paper`. Light: sapphire on white. Dark: white on sapphire. Icons are
+  24px tall. The pin and star fit a 24px square; the wide ones (bronco, plane, train) keep their proportions, so
+  they're about 47px wide. Each has an `-outlined` file (light scheme) and an `-outlined-reverse` file (dark); the
+  script inlines both and CSS shows the one for the scheme, since the artwork differs a little (the bronco's tires).
 - **Labels:** the same ink and paper; single-line labels are 24px tall. 4px between icons, and between icons and
   their label.
 - **Routes:** `--map-route`, set per scheme (sapphire-600 in light, sapphire-300 in dark), 4px.

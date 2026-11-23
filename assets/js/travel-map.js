@@ -17,11 +17,15 @@
   var FLY_SECONDS = 0.8;
   var PAD = 24; /* px kept clear between the fitted icons and labels and the map's edge */
   var MIN_PAD = 8; /* the least clearance accepted, before zooming out further, when the labels are too wide */
+  var WIDE_ICON = 1.5; /* width / height from which an icon gets its full width instead of a square slot */
   var MAX_ZOOM_OUT = 2; /* zoom levels the fit may back out so labels fit */
 
-  /* The icon files have a white outline shape (Illustrator's class "cls-1") and black glyph shapes (no class).
-     Keep only the shapes, tagged so CSS can color them, and drop the file's <style>, ids and fills. */
-  function cleanIcon(text) {
+  /* Each icon has two files: -outlined (light scheme) and -outlined-reverse (dark). In -outlined, the outline
+     is the white shape (Illustrator's class "cls-1") and the glyph is the black shapes (no class); in
+     -outlined-reverse it's the other way around. The two share their shapes except where the artwork differs
+     (the bronco's tires). Keep only the shapes, tagged so CSS can color them (outline in --map-paper, glyph in
+     --map-ink), and drop the file's <style>, ids and fills. */
+  function cleanIcon(text, reversed) {
     var src = new DOMParser().parseFromString(
       text,
       "image/svg+xml",
@@ -30,7 +34,7 @@
     var shapes = Array.prototype.map.call(
       src.querySelectorAll("path, circle, ellipse, rect, polygon"),
       function (shape) {
-        var outline = shape.hasAttribute("class");
+        var outline = shape.hasAttribute("class") !== reversed;
         ["id", "class", "style", "fill", "data-name"].forEach(function (a) {
           shape.removeAttribute(a);
         });
@@ -41,13 +45,34 @@
         return serializer.serializeToString(shape);
       },
     );
-    /* Wrapped in a span: SVG elements have no offsetLeft/offsetWidth, which the map's fit measures. */
+    var viewBox = src.getAttribute("viewBox");
+    return {
+      viewBox: viewBox,
+      svg:
+        '<svg class="travel-map__icon-' +
+        (reversed ? "dark" : "light") +
+        '" viewBox="' +
+        viewBox +
+        '" aria-hidden="true" focusable="false">' +
+        shapes.join("") +
+        "</svg>",
+    };
+  }
+
+  /* Icons are 24px tall. Wide ones (the bronco, plane and train) keep their proportions, so the span is that
+     many heights wide; the rest (pin, star) stay in a 24px-wide slot, letterboxed by the viewBox. CSS shows
+     the light or dark drawing. Wrapped in a span: SVG elements have no offsetLeft/offsetWidth, which the map's
+     fit measures. */
+  function iconHtml(light, dark) {
+    var box = light.viewBox.split(/[\s,]+/).map(Number);
+    var ratio = box[2] / box[3];
     return (
-      '<span class="travel-map__icon"><svg viewBox="' +
-      src.getAttribute("viewBox") +
-      '" aria-hidden="true" focusable="false">' +
-      shapes.join("") +
-      "</svg></span>"
+      '<span class="travel-map__icon" style="--icon-ratio: ' +
+      (ratio >= WIDE_ICON ? ratio.toFixed(3) : 1) +
+      '">' +
+      light.svg +
+      dark.svg +
+      "</span>"
     );
   }
 
@@ -68,19 +93,26 @@
             if (names.indexOf(n) < 0) names.push(n);
           });
         });
+        function fetchIcon(file) {
+          return fetch(iconBase + file).then(function (res) {
+            if (!res.ok) throw new Error("travel map icon: " + file);
+            return res.text();
+          });
+        }
         return Promise.all(
           names.map(function (n) {
-            return fetch(iconBase + "jt-" + n + "-outlined.svg").then(
-              function (res) {
-                if (!res.ok) throw new Error("travel map icon: " + n);
-                return res.text();
-              },
-            );
+            return Promise.all([
+              fetchIcon("jt-" + n + "-outlined.svg"),
+              fetchIcon("jt-" + n + "-outlined-reverse.svg"),
+            ]);
           }),
-        ).then(function (svgs) {
+        ).then(function (pairs) {
           data.icons = {};
           names.forEach(function (n, i) {
-            data.icons[n] = cleanIcon(svgs[i]);
+            data.icons[n] = iconHtml(
+              cleanIcon(pairs[i][0], false),
+              cleanIcon(pairs[i][1], true),
+            );
           });
           return data;
         });
@@ -170,6 +202,9 @@
       })
       .join("");
     var label = item.label ? labelHtml(item.label) : "";
+    var labelFirst = item.label_order
+      ? item.label_order === "first"
+      : side === "left";
     var marker = L.marker(item.latlng, {
       interactive: false,
       keyboard: false,
@@ -183,8 +218,9 @@
           '" style="--nudge: ' +
           (item.nudge || 0) +
           'px">' +
-          /* A label on the left comes first, so the icons keep their order (Portland: train, then plane). */
-          (side === "left" ? label + glyphs : glyphs + label) +
+          /* A label on the left comes first, so the icons keep their order (Portland: train, then plane).
+             label_order ("first" or "last") overrides that. */
+          (labelFirst ? label + glyphs : glyphs + label) +
           "</span>",
       }),
     });

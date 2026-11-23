@@ -14,7 +14,9 @@ layout: null
       "icons": {{ o.icons | jsonify }},
       "latlng": [{{ o.lat }}, {{ o.lng }}],
       "side": {{ o.side | default: "right" | jsonify }},
+      "routes_side": {{ o.routes_side | default: o.side | default: "right" | jsonify }},
       "routes_side_narrow": {{ o.routes_side_narrow | jsonify }},
+      "label_order": {{ o.label_order | jsonify }},
       "nudge": {{ o.nudge | default: 0 }}
     }{% unless forloop.last %},{% endunless %}
     {%- endfor %}

@@ -283,7 +283,7 @@
     --sapphire-600-static
   ); /* the hue the gray map tiles take on */
   --map-route-weight: 4px;
-  --map-icon-size: 24px; /* icons fit inside this square */
+  --map-icon-size: 24px; /* icon height; narrow icons fit a square this size, wide ones get their full width */
   --map-label-height: 24px; /* single-line labels and the tabs */
   --map-gap: 4px; /* between icons, and between icons and their label */
   --map-route-clearance: var(

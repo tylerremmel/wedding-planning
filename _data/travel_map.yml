@@ -1,7 +1,8 @@
 # The travel map on Getting there and The wedding (see _includes/travel-map.html).
 # `label` is the short name shown with the icons; `side` (right, left, top or bottom; default right) is where it
-# goes. The destination's `routes_side` is its side in the routes view. `routes_side_narrow` overrides the side on
-# the narrow-layout routes map (phones). `icons` are drawn left to right; files are
+# goes. A pin's `routes_side` is its side in the routes view. `routes_side_narrow` overrides the side on
+# the narrow-layout routes map (phones). `label_order` (first or last) sets whether the label comes before or
+# after the icons; by default it is first on the left and last otherwise. `icons` are drawn left to right; files are
 # assets/icons/updated/jt-<icon>-outlined.svg. `nudge` shifts a marker sideways, in pixels.
 # Route lines live in _data/travel_routes.json. After moving a point a route starts at, ends at or passes
 # through, rerun `ruby scripts/fetch-travel-routes.rb` to redraw them.
@@ -11,14 +12,18 @@ origins:
   - id: portland
     label: "Portland"
     icons: [train, plane]
-    # On phones, left of the line with the other labels, which leaves the map narrower.
-    routes_side_narrow: left
+    # Left of the line, on the inland side with the other labels.
+    routes_side: left
+    # Train, plane, then the label, next to the line.
+    label_order: last
     # Portland Transportation Center (the Jetport is about 2 miles away and shares the label).
     lat: 43.65399
     lng: -70.29128
   - id: boston
     label: "Boston"
     icons: [plane]
+    # Label, then the plane, which sits next to the line.
+    label_order: first
     # Boston Logan International Airport.
     lat: 42.36318
     lng: -71.01364
